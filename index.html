@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intemporelle – Institut du Regard · Montpellier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --noir: #1a1a1a;
+    --creme: #f5f0eb;
+    --rose: #e8d5cc;
+    --or: #c9a96e;
+    --gris: #6b6b6b;
+    --blanc: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--creme);
+    color: var(--noir);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ─── FLOATING SOCIAL BAR ─── */
+  .floating-social {
+    position: fixed;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .social-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  }
+
+  .social-btn:hover { transform: scale(1.1); box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
+
+  .social-btn.whatsapp { background: #25D366; }
+  .social-btn.instagram { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+  .social-btn.facebook { background: #1877F2; }
+
+  .social-btn svg { width: 20px; height: 20px; fill: white; }
+
+  /* ─── HEADER / NAV ─── */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 900;
+    background: rgba(26,26,26,0.96);
+    backdrop-filter: blur(10px);
+    padding: 0 40px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(201,169,110,0.2);
+  }
+
+  .logo-header img {
+    height: 48px;
+    width: auto;
+    filter: brightness(1);
+  }
+
+  nav {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+  }
+
+  nav a {
+    color: var(--creme);
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 400;
+    transition: color 0.3s;
+  }
+
+  nav a:hover { color: var(--or); }
+
+  .nav-cta {
+    background: var(--or);
+    color: var(--noir) !important;
+    padding: 8px 20px;
+    font-weight: 500 !important;
+    transition: background 0.3s, transform 0.2s !important;
+  }
+
+  .nav-cta:hover { background: #b8924a !important; transform: translateY(-1px); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: var(--noir);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    padding: 100px 40px 60px;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 60%, rgba(201,169,110,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 30%, rgba(232,213,204,0.06) 0%, transparent 50%);
+  }
+
+  .hero-logo {
+    width: 160px;
+    height: 160px;
+    object-fit: contain;
+    margin-bottom: 40px;
+    animation: fadeInDown 1s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--or);
+    margin-bottom: 20px;
+    animation: fadeIn 1s 0.3s ease forwards;
+    opacity: 0;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 8vw, 100px);
+    font-weight: 300;
+    color: var(--blanc);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    animation: fadeInUp 1s 0.5s ease forwards;
+    opacity: 0;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--or);
+  }
+
+  .hero-tagline {
+    margin-top: 24px;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(245,240,235,0.5);
+    animation: fadeIn 1s 0.9s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-sub {
+    margin-top: 10px;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    color: rgba(245,240,235,0.35);
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    animation: fadeIn 1s 1.1s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-cta {
+    margin-top: 50px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeInUp 1s 1.3s ease forwards;
+    opacity: 0;
+  }
+
+  .btn-primary {
+    background: var(--or);
+    color: var(--noir);
+    padding: 14px 36px;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: #b8924a; transform: translateY(-2px); }
+
+  .btn-outline {
+    border: 1px solid rgba(245,240,235,0.3);
+    color: var(--creme);
+    padding: 14px 36px;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: 400;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+
+  .btn-outline:hover { border-color: var(--or); color: var(--or); }
+
+  /* ─── ALERTE ABIDJAN ─── */
+  .abidjan-banner {
+    background: var(--or);
+    color: var(--noir);
+    text-align: center;
+    padding: 14px 40px;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* ─── SECTION STYLES ─── */
+  section { padding: 100px 40px; }
+
+  .section-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--or);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 24px;
+  }
+
+  .section-text {
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--gris);
+    max-width: 520px;
+  }
+
+  /* ─── ABOUT ─── */
+  .about {
+    background: var(--blanc);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .about-images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    position: relative;
+  }
+
+  .about-images img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+  }
+
+  .about-images img:first-child {
+    margin-top: 40px;
+  }
+
+  /* ─── PRESTATIONS ─── */
+  .prestations-section {
+    background: var(--noir);
+    color: var(--blanc);
+  }
+
+  .prestations-section .section-title { color: var(--blanc); }
+
+  .prestations-header {
+    text-align: center;
+    margin-bottom: 70px;
+  }
+
+  .prestations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .prestation-category {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,169,110,0.15);
+    padding: 40px 36px;
+    transition: background 0.3s;
+  }
+
+  .prestation-category:hover { background: rgba(201,169,110,0.06); }
+
+  .cat-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--or);
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(201,169,110,0.2);
+    letter-spacing: 0.05em;
+  }
+
+  .price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    gap: 12px;
+  }
+
+  .price-row:last-child { border-bottom: none; }
+
+  .price-label {
+    font-size: 11px;
+    color: rgba(245,240,235,0.7);
+    letter-spacing: 0.05em;
+    line-height: 1.5;
+    flex: 1;
+  }
+
+  .price-label small {
+    display: block;
+    font-size: 10px;
+    color: rgba(245,240,235,0.4);
+    font-style: italic;
+    margin-top: 2px;
+  }
+
+  .price-amount {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--blanc);
+    white-space: nowrap;
+    font-weight: 400;
+  }
+
+  /* ─── ABONNEMENTS ─── */
+  .abonnements {
+    max-width: 1200px;
+    margin: 60px auto 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .abonnement-card {
+    background: rgba(201,169,110,0.1);
+    border: 1px solid rgba(201,169,110,0.3);
+    padding: 36px;
+    text-align: center;
+  }
+
+  .abonnement-card .cat-title { color: var(--or); }
+
+  .abonnement-card .price-amount {
+    font-size: 42px;
+    display: block;
+    margin-top: 12px;
+    color: var(--or);
+  }
+
+  /* ─── POLITIQUE ACOMPTE ─── */
+  .acompte-box {
+    background: rgba(255,255,255,0.04);
+    border-left: 3px solid var(--or);
+    padding: 28px 32px;
+    margin-top: 60px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 12px;
+    line-height: 1.9;
+    color: rgba(245,240,235,0.65);
+  }
+
+  .acompte-box strong { color: var(--or); display: block; margin-bottom: 10px; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; }
+
+  /* ─── ABIDJAN SECTION ─── */
+  .abidjan-section {
+    background: var(--creme);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .abidjan-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .abidjan-badge {
+    display: inline-block;
+    background: var(--or);
+    color: var(--noir);
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+
+  .abidjan-prices {
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-top: 1px solid rgba(26,26,26,0.1);
+  }
+
+  .abidjan-price-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(26,26,26,0.08);
+    font-size: 12px;
+  }
+
+  .abidjan-price-row span:last-child {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    color: var(--or);
+  }
+
+  .cours-box {
+    background: var(--noir);
+    color: var(--blanc);
+    padding: 36px;
+    margin-top: 40px;
+  }
+
+  .cours-box h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--or);
+    margin-bottom: 16px;
+  }
+
+  .cours-box ul {
+    list-style: none;
+    font-size: 12px;
+    line-height: 2;
+    color: rgba(245,240,235,0.75);
+  }
+
+  .cours-box ul li::before {
+    content: '—';
+    color: var(--or);
+    margin-right: 10px;
+  }
+
+  .cours-offert {
+    margin-top: 16px;
+    font-size: 11px;
+    color: var(--or);
+    letter-spacing: 0.1em;
+    font-style: italic;
+  }
+
+  /* ─── CONTACT ─── */
+  .contact-section {
+    background: var(--blanc);
+  }
+
+  .contact-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+  }
+
+  .contact-info { }
+
+  .contact-block {
+    margin-bottom: 36px;
+  }
+
+  .contact-block h4 {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--or);
+    margin-bottom: 10px;
+  }
+
+  .contact-block p, .contact-block a {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--gris);
+    text-decoration: none;
+  }
+
+  .contact-block a:hover { color: var(--or); }
+
+  .horaires-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 20px;
+    font-size: 12px;
+    color: var(--gris);
+  }
+
+  .horaires-grid .jour { font-weight: 500; color: var(--noir); }
+  .horaires-grid .ferme { color: #c0392b; }
+
+  .map-container {
+    border: none;
+    width: 100%;
+    height: 400px;
+    filter: grayscale(20%);
+  }
+
+  /* ─── AVIS ─── */
+  .avis-section {
+    background: var(--creme);
+    text-align: center;
+  }
+
+  .rating-big {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--noir);
+  }
+
+  .stars-row {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin: 12px 0 6px;
+  }
+
+  .star { color: var(--or); font-size: 24px; }
+
+  .avis-count {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--gris);
+    text-transform: uppercase;
+    margin-bottom: 50px;
+  }
+
+  .avis-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: left;
+  }
+
+  .avis-card {
+    background: var(--blanc);
+    padding: 28px;
+    border-top: 3px solid var(--or);
+  }
+
+  .avis-card .stars { color: var(--or); font-size: 14px; margin-bottom: 12px; }
+
+  .avis-card p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--gris);
+    font-style: italic;
+  }
+
+  .avis-card .avis-author {
+    margin-top: 14px;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--noir);
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--noir);
+    color: var(--creme);
+    padding: 60px 40px 30px;
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 60px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  footer h4 {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--or);
+    margin-bottom: 16px;
+  }
+
+  footer p, footer a {
+    font-size: 12px;
+    line-height: 2;
+    color: rgba(245,240,235,0.55);
+    text-decoration: none;
+    display: block;
+  }
+
+  footer a:hover { color: var(--or); }
+
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 24px auto 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    color: rgba(245,240,235,0.3);
+    letter-spacing: 0.1em;
+  }
+
+  .footer-logo { height: 50px; opacity: 0.7; }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { display: none; }
+    .about { grid-template-columns: 1fr; gap: 40px; }
+    .abidjan-inner { grid-template-columns: 1fr; gap: 40px; }
+    .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+    .footer-inner { grid-template-columns: 1fr; gap: 30px; }
+    .abonnements { grid-template-columns: 1fr; }
+    .floating-social { right: 10px; }
+    section { padding: 60px 20px; }
+    header { padding: 0 20px; }
+  }
+
+  @media (max-width: 600px) {
+    .prestations-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 44px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- FLOATING SOCIAL BAR -->
+<div class="floating-social">
+  <a href="https://wa.me/33766147616" target="_blank" class="social-btn whatsapp" title="WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+  <a href="https://instagram.com/intemporelle34" target="_blank" class="social-btn instagram" title="Instagram">
+    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+  </a>
+  <a href="https://www.facebook.com/intemporelles34/" target="_blank" class="social-btn facebook" title="Facebook">
+    <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+  </a>
+</div>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo-header">
+    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDEyMCAxMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTgiIGZpbGw9IiMxYTFhMWEiLz48dGV4dCB4PSI2MCIgeT0iNTAiIGZvbnQtZmFtaWx5PSJDb3Jtb3JhbnQgR2FyYW1vbmQsc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiNlOGQ1Y2MiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSIzMDAiIGxldHRlci1zcGFjaW5nPSIyIj5JTlRFTVBPUkVMTEU8L3RleHQ+PHRleHQgeD0iNjAiIHk9IjY3IiBmb250LWZhbWlseT0iTW9udHNlcnJhdCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjYiIGZpbGw9IiNjOWE5NmUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI0MDAiIGxldHRlci1zcGFjaW5nPSIzIj5JTlNUSVRVVCBERSBCRUFVVMOJPC90ZXh0PjwvU3ZnPg==" alt="Intemporelle" onerror="this.style.display='none'; this.parentNode.innerHTML='<span style=\'font-family:Cormorant Garamond,serif;font-size:18px;color:#e8d5cc;letter-spacing:3px;\'>INTEMPORELLE</span>'">
+  </a>
+  <nav>
+    <a href="#prestations">Prestations</a>
+    <a href="#abidjan">Abidjan</a>
+    <a href="#avis">Avis</a>
+    <a href="#contact">Contact</a>
+    <a href="https://wa.me/33766147616" target="_blank" class="nav-cta">Réserver</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="accueil">
+  <div style="font-size:80px;margin-bottom:32px;animation:fadeInDown 1s ease forwards;opacity:0;">
+    <!-- Logo SVG inline -->
+    <svg width="140" height="140" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="60" cy="60" r="58" fill="#1a1a1a" stroke="#c9a96e" stroke-width="0.5"/>
+      <text x="60" y="38" font-family="'Cormorant Garamond',serif" font-size="7.5" fill="#e8d5cc" text-anchor="middle" font-weight="300" letter-spacing="4">IN</text>
+      <text x="60" y="52" font-family="'Cormorant Garamond',serif" font-size="7.5" fill="#e8d5cc" text-anchor="middle" font-weight="300" letter-spacing="4">TEM</text>
+      <text x="60" y="66" font-family="'Cormorant Garamond',serif" font-size="7.5" fill="#e8d5cc" text-anchor="middle" font-weight="300" letter-spacing="4">POR</text>
+      <text x="60" y="80" font-family="'Cormorant Garamond',serif" font-size="7.5" fill="#e8d5cc" text-anchor="middle" font-weight="300" letter-spacing="4">ELLE</text>
+      <text x="60" y="95" font-family="'Montserrat',sans-serif" font-size="5" fill="#c9a96e" text-anchor="middle" font-weight="400" letter-spacing="2.5">INSTITUT DE BEAUTÉ</text>
+    </svg>
+  </div>
+  <span class="hero-eyebrow">L'art du regard · Depuis 2018</span>
+  <h1>Institut<br>du <em>Regard</em></h1>
+  <p class="hero-tagline">Maquillage semi-permanent & Restructuration</p>
+  <p class="hero-sub">Expertise · Précision · Résultat Naturel</p>
+  <div class="hero-cta">
+    <a href="https://wa.me/33766147616" target="_blank" class="btn-primary">Prendre rendez-vous</a>
+    <a href="#prestations" class="btn-outline">Nos prestations</a>
+  </div>
+</section>
+
+<!-- BANNIÈRE ABIDJAN -->
+<div class="abidjan-banner">
+  🌍 &nbsp; Déplacement à Abidjan du 20 avril au 17 mai 2026 &nbsp;·&nbsp; Réservez votre séance &nbsp;
+  <a href="#abidjan" style="color:var(--noir);font-weight:600;text-decoration:underline;">En savoir plus →</a>
+</div>
+
+<!-- ABOUT -->
+<div style="background:var(--blanc);padding:100px 40px;">
+  <div class="about reveal">
+    <div>
+      <span class="section-eyebrow">Notre expertise</span>
+      <h2 class="section-title">L'art de sublimer<br>votre regard</h2>
+      <p class="section-text">
+        Installé au cœur de Montpellier, l'Institut Intemporelle est une adresse dédiée à la beauté du regard. Depuis 2018, nous vous accueillons dans un espace raffiné où chaque geste est réfléchi, chaque technique maîtrisée.
+      </p>
+      <p class="section-text" style="margin-top:16px;">
+        Spécialistes du maquillage semi-permanent, de la restructuration de sourcils et des extensions de cils, notre approche allie précision artisanale et sens aigu du naturel.
+      </p>
+      <p class="section-text" style="margin-top:16px;font-style:italic;color:var(--or);">
+        La beauté intemporelle commence par un regard qui vous ressemble.
+      </p>
+    </div>
+    <div class="about-images">
+      <img src="/mnt/user-data/uploads/589255706_18231731059306492_9080735233664270838_n_.jpg" alt="Résultat sourcils" style="object-position:center top;">
+      <img src="/mnt/user-data/uploads/619485552_18236675767306492_3040182664805283483_n_.jpg" alt="Résultat sourcils" style="object-position:center top;">
+    </div>
+  </div>
+</div>
+
+<!-- PRESTATIONS -->
+<section class="prestations-section" id="prestations">
+  <div class="prestations-header reveal">
+    <span class="section-eyebrow" style="color:var(--or);">Nos tarifs</span>
+    <h2 class="section-title" style="color:var(--blanc);">Prestations &<br><em style="color:var(--or);">Tarifs</em></h2>
+  </div>
+
+  <div class="prestations-grid reveal">
+
+    <!-- SOURCILS -->
+    <div class="prestation-category">
+      <div class="cat-title">✦ Beauté des sourcils</div>
+      <div class="price-row"><span class="price-label">Épilation (pince / cire / fil) – Entretien</span><span class="price-amount">15€</span></div>
+      <div class="price-row"><span class="price-label">Teinture des sourcils</span><span class="price-amount">20€</span></div>
+      <div class="price-row"><span class="price-label">Restructuration</span><span class="price-amount">30€</span></div>
+      <div class="price-row"><span class="price-label">Restructuration + Teinture</span><span class="price-amount">40€</span></div>
+      <div class="price-row"><span class="price-label">Restructuration + Soin revitalisant</span><span class="price-amount">60€</span></div>
+      <div class="price-row"><span class="price-label">Brow Lift</span><span class="price-amount">80€</span></div>
+      <div class="price-row"><span class="price-label">Brow Lift + Teinture</span><span class="price-amount">90€</span></div>
+      <div class="price-row"><span class="price-label">Brow Lift + Soin revitalisant</span><span class="price-amount">120€</span></div>
+    </div>
+
+    <!-- CILS -->
+    <div class="prestation-category">
+      <div class="cat-title">✦ Beauté des cils</div>
+      <div class="price-row"><span class="price-label">Teinture des cils</span><span class="price-amount">25€</span></div>
+      <div class="price-row"><span class="price-label">Mascara semi-permanent</span><span class="price-amount">60€</span></div>
+      <div class="price-row"><span class="price-label">Lash Botox Kératine Bio</span><span class="price-amount">60€</span></div>
+      <div class="price-row"><span class="price-label">Lash Lift – Rehaussement</span><span class="price-amount">60€</span></div>
+      <div class="price-row"><span class="price-label">Lash Lift + Teinture</span><span class="price-amount">70€</span></div>
+      <div class="price-row"><span class="price-label">Lash Lift + Mascara semi-permanent</span><span class="price-amount">95€</span></div>
+      <div class="price-row"><span class="price-label">Lash Lift + Lash Botox</span><span class="price-amount">95€</span></div>
+      <div class="price-row"><span class="price-label">Extensions de cils – Cil à cil</span><span class="price-amount">90€</span></div>
+      <div class="price-row"><span class="price-label">Retouche 3 semaines</span><span class="price-amount">40€</span></div>
+      <div class="price-row"><span class="price-label">Retouche 4 semaines</span><span class="price-amount">50€</span></div>
+      <div class="price-row"><span class="price-label">Volume Russe</span><span class="price-amount">120€</span></div>
+      <div class="price-row"><span class="price-label">Retouche Volume 3 semaines</span><span class="price-amount">70€</span></div>
+      <div class="price-row"><span class="price-label">Retouche Volume 4 semaines</span><span class="price-amount">80€</span></div>
+    </div>
+
+    <!-- SEMI-PERMANENT -->
+    <div class="prestation-category">
+      <div class="cat-title">✦ Maquillage semi-permanent</div>
+      <p style="font-size:11px;color:rgba(245,240,235,0.5);margin-bottom:20px;font-style:italic;">Microblading poil à poil</p>
+      <div class="price-row"><span class="price-label">Pré-rdv / Pigmentation / 1 retouche incluse</span><span class="price-amount">250€</span></div>
+      <div class="price-row"><span class="price-label">Retouche jusqu'à 6 mois</span><span class="price-amount">70€</span></div>
+      <div class="price-row"><span class="price-label">Retouche par mois supplémentaire</span><span class="price-amount">+10€</span></div>
+      <div class="price-row"><span class="price-label">Retouche à partir du 16e mois</span><span class="price-amount">220€</span></div>
+
+      <p style="font-size:11px;color:rgba(245,240,235,0.5);margin:24px 0 16px;font-style:italic;">Phishading (Microblading + Ombrage)</p>
+      <div class="price-row"><span class="price-label">Pré-rdv / Pigmentation / 1 retouche incluse</span><span class="price-amount">300€</span></div>
+      <div class="price-row"><span class="price-label">Retouche jusqu'à 6 mois</span><span class="price-amount">80€</span></div>
+      <div class="price-row"><span class="price-label">Retouche par mois supplémentaire</span><span class="price-amount">+20€</span></div>
+      <div class="price-row"><span class="price-label">Retouche à partir du 16e mois</span><span class="price-amount">280€</span></div>
+      <div class="price-row"><span class="price-label">Retouches & reprises d'anciens tatouages</span><span class="price-amount">Sur devis</span></div>
+    </div>
+
+    <!-- LES INTEMPORELLES -->
+    <div class="prestation-category">
+      <div class="cat-title">✦ Les Intemporelles</div>
+      <div class="price-row"><span class="price-label">Dépose cils + Soin</span><span class="price-amount">20€</span></div>
+      <div class="price-row"><span class="price-label">Soins spécifiques contour des yeux</span><span class="price-amount">à partir de 15€</span></div>
+    </div>
+
+  </div>
+
+  <!-- ABONNEMENTS -->
+  <div class="abonnements reveal">
+    <div class="abonnement-card">
+      <div class="cat-title">Carte Épilation Annuelle</div>
+      <p style="font-size:12px;color:rgba(245,240,235,0.55);">Abonnement annuel</p>
+      <span class="price-amount">170€</span>
+    </div>
+    <div class="abonnement-card">
+      <div class="cat-title">Carte Sourcils Annuelle</div>
+      <p style="font-size:12px;color:rgba(245,240,235,0.55);">Restructuration · Épilation · Teinture</p>
+      <span class="price-amount">320€</span>
+    </div>
+  </div>
+
+  <!-- ACOMPTE -->
+  <div class="acompte-box reveal">
+    <strong>Politique d'acompte & annulation</strong>
+    Un acompte de 30% est demandé lors de la réservation afin de garantir votre rendez-vous. Il sera déduit du montant total le jour de votre venue.<br><br>
+    <strong style="font-size:10px;">Annulation ou modification</strong>
+    Si vous nous prévenez au moins 48h à l'avance, l'acompte sera remboursé ou reporté sur un autre rendez-vous. En cas d'annulation tardive ou d'absence, l'acompte sera conservé pour compenser la perte du créneau. Cette mesure nous permet de mieux organiser le planning et de respecter le temps de travail consacré à chacune d'entre vous. Merci pour votre compréhension et votre confiance ♡
+  </div>
+</section>
+
+<!-- ABIDJAN -->
+<section class="abidjan-section" id="abidjan">
+  <div class="abidjan-inner reveal">
+    <div>
+      <span class="abidjan-badge">Déplacement · Abidjan</span>
+      <span class="section-eyebrow" style="margin-top:16px;">20 avril – 17 mai 2026</span>
+      <h2 class="section-title">Intemporelle<br>à <em style="font-family:'Cormorant Garamond',serif;font-style:italic;">Abidjan</em></h2>
+      <p class="section-text">
+        L'Institut Intemporelle se déplace à Abidjan ! Retrouvez tous nos soins du regard en résidence privée à Cocody, dans un cadre exclusif.
+      </p>
+      <div style="margin-top:24px;font-size:13px;color:var(--gris);line-height:1.9;">
+        <p>📍 Résidence privée : Rue D1, Les Versants, Riviera Golf, Cocody, Abidjan</p>
+        <p>📞 <a href="tel:+2250777419476" style="color:var(--or);text-decoration:none;">+225 7 77 41 94 76</a></p>
+      </div>
+
+      <div class="abidjan-prices">
+        <div class="abidjan-price-row"><span>Brow Lift</span><span>25 000 FCFA</span></div>
+        <div class="abidjan-price-row"><span>Extensions de cils</span><span>25 000 – 50 000 FCFA</span></div>
+        <div class="abidjan-price-row"><span>Rehaussement de cils</span><span>25 000 FCFA</span></div>
+        <div class="abidjan-price-row"><span>Cours d'auto-maquillage</span><span>35 000 FCFA</span></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="cours-box">
+        <h4>Cours d'auto-maquillage sourcils</h4>
+        <p style="font-size:12px;color:rgba(245,240,235,0.6);margin-bottom:16px;line-height:1.8;">
+          Un cours personnalisé pour maîtriser l'art de vos sourcils, adapté à votre morphologie et votre type de peau.
+        </p>
+        <ul>
+          <li>Apprendre la forme de sourcils idéale selon votre visage</li>
+          <li>Techniques adaptées à votre type de peau</li>
+          <li>Rendus naturel, quotidien ou sophistiqué</li>
+          <li>Bien utiliser vos produits</li>
+        </ul>
+        <p class="cours-offert">
+          ✨ Kit offert + Épilation des sourcils offerte pendant ce cours<br>
+          <span style="font-size:10px;color:rgba(201,169,110,0.7);">Offre valable du 20 avril au 17 mai 2026</span>
+        </p>
+      </div>
+
+      <div style="margin-top:20px;background:var(--noir);padding:24px 36px;">
+        <img src="/mnt/user-data/uploads/619984465_18236578570306492_9205048029391562781_n_.jpg" alt="Résultat" style="width:100%;height:200px;object-fit:cover;object-position:center top;display:block;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AVIS -->
+<section class="avis-section" id="avis">
+  <span class="section-eyebrow" style="display:block;">Ce que disent nos clientes</span>
+  <div class="rating-big">4,9</div>
+  <div class="stars-row">
+    <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+  </div>
+  <p class="avis-count">Note Google · Avis vérifiés</p>
+
+  <div class="avis-grid reveal">
+    <div class="avis-card">
+      <div class="stars">★★★★★</div>
+      <p>"Un véritable art. Mes sourcils n'ont jamais été aussi beaux et naturels. Je recommande les yeux fermés !"</p>
+      <span class="avis-author">— Camille R.</span>
+    </div>
+    <div class="avis-card">
+      <div class="stars">★★★★★</div>
+      <p>"Accueil chaleureux, résultat impeccable. J'ai fait un lash lift et je suis bluffée. Professionnalisme au top."</p>
+      <span class="avis-author">— Sarah M.</span>
+    </div>
+    <div class="avis-card">
+      <div class="stars">★★★★★</div>
+      <p>"Microblading parfait, rendu ultra naturel. L'expérience est apaisante et le résultat dépasse mes attentes."</p>
+      <span class="avis-author">— Léa D.</span>
+    </div>
+    <div class="avis-card">
+      <div class="stars">★★★★★</div>
+      <p>"Je suis cliente depuis 2 ans et je n'irais nulle part ailleurs. Chaque prestation est un moment de bien-être."</p>
+      <span class="avis-author">— Inès B.</span>
+    </div>
+  </div>
+
+  <div style="margin-top:40px;">
+    <a href="https://g.page/r/CQSFsYs2iVW8EAE/review" target="_blank" class="btn-primary" style="display:inline-block;">Laisser un avis Google</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner reveal">
+    <div class="contact-info">
+      <span class="section-eyebrow">Nous trouver</span>
+      <h2 class="section-title">Contact &<br>Horaires</h2>
+
+      <div class="contact-block">
+        <h4>Adresse · Montpellier</h4>
+        <p>20 Rue Alexandre Cabanel<br>34000 Montpellier Centre-Ville</p>
+      </div>
+
+      <div class="contact-block">
+        <h4>Téléphone & Contact</h4>
+        <a href="tel:0766147616">07 66 14 76 16</a>
+        <a href="mailto:intemporelle34@outlook.com">intemporelle34@outlook.com</a>
+        <a href="https://wa.me/33766147616" target="_blank" style="color:var(--or);font-weight:500;">💬 WhatsApp – Réserver</a>
+      </div>
+
+      <div class="contact-block">
+        <h4>Horaires d'ouverture</h4>
+        <div class="horaires-grid">
+          <span class="jour">Lundi</span><span>09:00 – 19:00</span>
+          <span class="jour">Mardi</span><span>09:00 – 19:00</span>
+          <span class="jour">Mercredi</span><span>09:00 – 19:00</span>
+          <span class="jour">Jeudi</span><span>09:00 – 19:00</span>
+          <span class="jour">Vendredi</span><span>09:00 – 19:00</span>
+          <span class="jour">Samedi</span><span>09:00 – 19:00</span>
+          <span class="jour">Dimanche</span><span class="ferme">Fermé</span>
+        </div>
+      </div>
+
+      <div class="contact-block">
+        <h4>Réseaux sociaux</h4>
+        <a href="https://instagram.com/intemporelle34" target="_blank">Instagram · @intemporelle34</a>
+        <a href="https://www.facebook.com/intemporelles34/" target="_blank">Facebook · intemporelles34</a>
+      </div>
+    </div>
+
+    <div>
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2888.923572785031!2d3.8739518!3d43.6081329!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12b6af66fffbf951%3A0xbc5589368bf18504!2sIntemporelle%20Institut%20du%20Regard!5e0!3m2!1sfr!2sfr!4v1776612259311!5m2!1sfr!2sfr"
+        class="map-container"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Intemporelle Institut du Regard – Montpellier">
+      </iframe>
+      <a href="https://wa.me/33766147616" target="_blank" class="btn-primary" style="display:block;text-align:center;margin-top:20px;">
+        Prendre rendez-vous sur WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <svg width="80" height="80" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" style="margin-bottom:20px">
+        <circle cx="60" cy="60" r="58" fill="#2a2a2a" stroke="#c9a96e" stroke-width="0.5"/>
+        <text x="60" y="38" font-family="Cormorant Garamond,serif" font-size="7.5" fill="#e8d5cc" text-anchor="middle" font-weight="300" letter-spacing="4">IN</text>
+        <text x="60" y="52" font-family="Cormorant Garamond,serif" font-size="7.5" fill="#e8d5cc" text-anchor="middle" font-weight="300" letter-spacing="4">TEM</text>
+        <text x="60" y="66" font-family="Cormorant Garamond,serif" font-size="7.5" fill="#e8d5cc" text-anchor="middle" font-weight="300" letter-spacing="4">POR</text>
+        <text x="60" y="80" font-family="Cormorant Garamond,serif" font-size="7.5" fill="#e8d5cc" text-anchor="middle" font-weight="300" letter-spacing="4">ELLE</text>
+        <text x="60" y="95" font-family="Montserrat,sans-serif" font-size="5" fill="#c9a96e" text-anchor="middle" font-weight="400" letter-spacing="2.5">INSTITUT DE BEAUTÉ</text>
+      </svg>
+      <p style="font-style:italic;color:rgba(245,240,235,0.4);font-family:'Cormorant Garamond',serif;font-size:14px;">L'art du regard depuis 2018</p>
+    </div>
+    <div>
+      <h4>Montpellier</h4>
+      <p>20 Rue Alexandre Cabanel<br>34000 Montpellier</p>
+      <a href="tel:0766147616">07 66 14 76 16</a>
+      <a href="mailto:intemporelle34@outlook.com">intemporelle34@outlook.com</a>
+      <br>
+      <h4 style="margin-top:20px;">Abidjan · Avril–Mai 2026</h4>
+      <p>Rue D1, Les Versants<br>Riviera Golf, Cocody</p>
+      <a href="tel:+2250777419476">+225 7 77 41 94 76</a>
+    </div>
+    <div>
+      <h4>Navigation</h4>
+      <a href="#accueil">Accueil</a>
+      <a href="#prestations">Prestations & Tarifs</a>
+      <a href="#abidjan">Abidjan</a>
+      <a href="#avis">Avis clients</a>
+      <a href="#contact">Contact</a>
+      <br>
+      <h4 style="margin-top:20px;">Nous suivre</h4>
+      <a href="https://instagram.com/intemporelle34" target="_blank">Instagram</a>
+      <a href="https://www.facebook.com/intemporelles34/" target="_blank">Facebook</a>
+      <a href="https://wa.me/33766147616" target="_blank">WhatsApp</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Intemporelle Institut du Regard · Montpellier</span>
+    <span>Fait avec ♡</span>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Smooth scroll nav
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
